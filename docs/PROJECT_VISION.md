@@ -46,7 +46,7 @@ One unified platform. A single secure backend and a single design system serve t
 3. **Nothing pretends to work.** A button that does nothing is not shipped. An integration without credentials says `NOT_CONFIGURED` and never fakes success.
 4. **The server decides.** Prices, permissions, payment state and tenant identity are determined server-side. The database enforces access with Row Level Security.
 5. **One design language.** The approved Ayava references define the look. Every module, public or internal, uses the same tokens and components.
-6. **Local-first.** Everything runs on this machine. Source is kept in git with one private GitHub repository, pushed only when the founder asks (FD-14, revised 2026-12-09). No deployment, no production changes.
+6. **Local-first.** Everything runs on this machine. Source is kept in git with one public GitHub repository (founder's choice), pushed only when the founder asks (FD-14, revised 2026-12-09). No deployment, no production changes.
 7. **Content is data.** Every piece of public-site content lives in the CMS, not in component code.
 8. **Phased and verified.** Each phase ends with checks that actually ran, reported honestly, and waits for founder approval.
 

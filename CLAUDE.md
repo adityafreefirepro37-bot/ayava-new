@@ -7,7 +7,7 @@ The `AGENTS.md` in the parent `Downloads` folder belongs to a different project 
 ## Hard rules
 
 1. **Greenfield.** Never recover, copy, import, reuse or reference the previous AYAVA NEXUS project (`C:\Users\adity\Downloads\ayava redesign`), its components, layouts, routes, schemas, APIs, auth or architecture. Never modify it. `_archive/` holds an old audit of it: it is historical, not a source.
-2. **Source control, no deployment.** On 2026-12-09 the founder asked for the project to be pushed to a new GitHub repository (FD-14 revised). Git and that one private remote are allowed; push only when the founder asks. Still no deployment, no production changes.
+2. **Source control, no deployment.** On 2026-12-09 the founder asked for the project to be pushed to a new GitHub repository (FD-14 revised). Git and that one remote (`adityafreefirepro37-bot/ayava-new`, public, confirmed by the founder) are allowed; push only when the founder asks. Everything committed is public: never commit secrets or unconfirmed private details. Still no deployment, no production changes.
 3. **Secrets.** Never read, print, copy or commit secret values. Values live only in `.env.local`. Only `NEXT_PUBLIC_*` variables reach the browser.
 4. **No fabrication.** No invented clients, testimonials, results, awards, statistics, contact details or offers. Proof sections render only from verified records. The design references' numbers and logos are illustrative, not facts (`docs/DESIGN_SYSTEM_PLAN.md` §8).
 5. **Nothing fake.** No dead buttons presented as working. Unconfigured integrations report `NOT_CONFIGURED`. Never claim a check passed unless it ran.
