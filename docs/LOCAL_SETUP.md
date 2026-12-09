@@ -8,7 +8,7 @@
 
 ## 1. Rules
 
-- Everything runs locally: no GitHub, no remote, no push, no deployment.
+- Everything runs locally. Source is pushed to two public GitHub repositories when the founder asks (FD-14); no deployment.
 - Secrets live only in `.env.local`, which is git-ignored and never printed or shared.
 - Test or mock providers only: Razorpay test mode, the Resend mock adapter, and the local Supabase mail inbox.
 
@@ -18,7 +18,7 @@
 | ---------------------------------- | -------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Node.js                            | 24.x LTS                                           | v24.21.0                                                  | ✅                                                                        |
 | pnpm                               | 12.x                                               | 12.4.1                                                    | ✅                                                                        |
-| Git                                | any recent                                         | 2.54.0                                                    | Used: git with a public GitHub remote (FD-14, revised 2026-12-09)         |
+| Git                                | any recent                                         | 2.54.0                                                    | Used: git with two public GitHub remotes (FD-14, revised 2026-12-09)      |
 | Python                             | optional (scripts)                                 | 3.14.7                                                    | ✅                                                                        |
 | **Docker Desktop** (WSL 2 backend) | needed for the local Supabase stack                | not installed                                             | ❌ needs founder approval (FD-05)                                         |
 | **Supabase CLI**                   | migrations, local stack, type generation, DB tests | not installed                                             | ❌ installed with Docker (as a pnpm dev dependency, so no global install) |
@@ -110,9 +110,9 @@ See `.env.example` (names only). Summary:
 
 The previous project in `Downloads` lost its working tree, so V2 plans for that:
 
-**Current state:** the project is in git with a public GitHub remote, `adityafreefirepro37-bot/ayava-new` (FD-14, revised 2026-12-09), which gives version history and an off-machine copy. The planned `git bundle` backup script is still not built.
+**Current state:** the project is in git with two public GitHub remotes, `adityafreefirepro37-bot/ayava-new` (`origin`) and `officialayush20/ayava-v2` (`officialayush20`) (FD-14, revised 2026-12-09), which gives version history and an off-machine copy. The planned `git bundle` backup script is still not built.
 
-Until a decision is made, the only protection is a manual copy of the folder, excluding `node_modules` and `.next`, to an external drive. A copy script, or a git repository without a remote, can be added on the founder's request.
+Pushed commits are copied off this machine on GitHub. Uncommitted work and ignored files (`.env.local`, `_archive/`) are not: back those up separately.
 
 ## 9. Troubleshooting (expected issues)
 
