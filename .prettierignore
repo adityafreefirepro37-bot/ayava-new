@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+coverage
+playwright-report
+test-results
+blob-report
+_archive
+pnpm-lock.yaml
+design
+next-env.d.ts

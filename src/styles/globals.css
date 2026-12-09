@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "../design-system/tokens/tokens.css";
+@import "../design-system/tokens/theme.css";
+
+/* `theme-light:` applies inside a [data-theme="light"] subtree (bright sections) */
+@custom-variant theme-light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* Brand utilities that are not expressible as single Tailwind tokens */
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+@utility bg-gradient-cta {
+  background-image: var(--gradient-cta);
+}
+@utility bg-gradient-announcement {
+  background-image: var(--gradient-announcement);
+}
+@utility bg-gradient-panel {
+  background-image: var(--gradient-panel);
+}
+@utility text-gradient {
+  background-image: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility glow-sm {
+  box-shadow: var(--glow-sm);
+}
+@utility glow-md {
+  box-shadow: var(--glow-md);
+}
+@utility glow-hero {
+  box-shadow: var(--glow-hero);
+}
+@utility measure-narrow {
+  max-width: var(--measure-narrow);
+}
+@utility measure {
+  max-width: var(--measure);
+}
+@utility measure-wide {
+  max-width: var(--measure-wide);
+}
+@utility min-touch {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+}
+@utility transition-ui {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+@utility focus-ring {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme] {
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One visible focus style everywhere (keyboard only) */
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  ::selection {
+    background: var(--selected);
+    color: var(--fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Motion presets (Reveal, Stagger): shown at rest, immediately, with no movement */
+    [data-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}

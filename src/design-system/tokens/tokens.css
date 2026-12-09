@@ -1,0 +1,240 @@
+/*
+ * Ayava Creatives V2: colour, gradient, glow, layout, motion and z-index tokens.
+ *
+ * Single source of truth, together with theme.css (type scale, radius, shadow,
+ * breakpoints, containers, easing, which live in Tailwind's @theme namespaces).
+ * Every token is defined exactly once. See docs/DESIGN_TOKENS.md.
+ *
+ * Layer 1, --ay-*: raw brand values. Brand colours are sampled from the original
+ *   logo files in design/brand (gradient emerald → turquoise → cyan → blue).
+ * Layer 2, semantic (--bg, --fg, --brand, …): the ONLY colour tokens components
+ *   use. Themes re-map layer 2 only. No raw colour literals in components.
+ */
+
+:root {
+  /* ---------- Layer 1: brand primitives ---------- */
+  --ay-midnight: #06131d; /* Midnight Navy: canvas */
+  --ay-deep: #0a1c2a; /* Deep Navy: secondary background */
+  --ay-surface: #0f2536; /* Dark Surface: cards, inputs */
+  --ay-elevated: #14304a; /* Elevated surface: menus, popovers */
+  --ay-emerald: #10d480; /* logo gradient start */
+  --ay-turquoise: #03c4b5; /* logo gradient */
+  --ay-cyan: #07b4dc; /* Electric Cyan, logo gradient */
+  --ay-blue: #0a8ee7; /* Electric Blue, logo gradient end */
+  --ay-white: #ffffff; /* Pure White */
+  --ay-mist: #b8c9d3; /* Mist Grey */
+  --ay-muted: #8299a8; /* Muted Grey */
+  --ay-line: #1e3a4f; /* decorative hairline on dark */
+  --ay-line-strong: #6a8799; /* control borders on dark: ≥3:1 on canvas, surface and elevated */
+
+  /* Light editorial primitives (bright sections) */
+  --ay-paper: #f4f8fa;
+  --ay-paper-2: #eaf1f5;
+  --ay-paper-raised: #ffffff;
+  --ay-ink: #06131d;
+  --ay-ink-2: #3e5566;
+  --ay-ink-3: #4a6070;
+  --ay-paper-line: #d5e1e8;
+  --ay-paper-line-strong: #6f8697; /* control borders on light, ≥3:1 on paper */
+  --ay-teal-ink: #067084; /* accessible accent text on light */
+  --ay-blue-ink: #0a6fb8;
+  --ay-emerald-ink: #067f6b;
+
+  /* Status primitives (dark / light-ink pairs) */
+  --ay-success: #3ddc97;
+  --ay-warning: #f5a524;
+  --ay-error: #ff6b5e;
+  --ay-info: #4fa8ff;
+  --ay-success-ink: #057447;
+  --ay-warning-ink: #8a5a00;
+  --ay-error-ink: #b83226;
+  --ay-info-ink: #1b65b8;
+
+  /* ---------- Gradients (logo order: emerald → blue) ---------- */
+  --gradient-brand: linear-gradient(
+    90deg,
+    var(--ay-emerald) 0%,
+    var(--ay-turquoise) 35%,
+    var(--ay-cyan) 65%,
+    var(--ay-blue) 100%
+  );
+  --gradient-cta: linear-gradient(
+    90deg,
+    var(--ay-turquoise) 0%,
+    var(--ay-cyan) 55%,
+    var(--ay-blue) 100%
+  );
+  --gradient-text: linear-gradient(
+    90deg,
+    var(--ay-emerald) 0%,
+    var(--ay-turquoise) 40%,
+    var(--ay-cyan) 100%
+  );
+  /* Announcement bar (reference 01a): emerald glow on the left fading into deep navy */
+  --gradient-announcement: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--ay-emerald) 52%, var(--ay-deep)) 0%,
+    color-mix(in oklab, var(--ay-turquoise) 20%, var(--ay-deep)) 32%,
+    var(--ay-deep) 64%,
+    color-mix(in oklab, var(--ay-cyan) 16%, var(--ay-deep)) 100%
+  );
+  --gradient-ambient-cyan: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--ay-cyan) 34%, transparent),
+    transparent
+  );
+  --gradient-ambient-emerald: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--ay-emerald) 26%, transparent),
+    transparent
+  );
+  --gradient-panel: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--ay-surface) 94%, var(--ay-cyan)) 0%,
+    var(--ay-deep) 100%
+  );
+
+  /* ---------- Glow (three levels only; never stacked) ---------- */
+  --glow-sm:
+    0 0 0 1px color-mix(in oklab, var(--ay-cyan) 45%, transparent),
+    0 0 18px -6px color-mix(in oklab, var(--ay-cyan) 60%, transparent);
+  --glow-md:
+    0 0 0 1px color-mix(in oklab, var(--ay-cyan) 32%, transparent),
+    0 0 40px -12px color-mix(in oklab, var(--ay-cyan) 50%, transparent);
+  --glow-hero: 0 0 120px -20px color-mix(in oklab, var(--ay-cyan) 50%, transparent);
+
+  /* ---------- Layout ---------- */
+  --layout-gutter: clamp(1rem, 0.571rem + 2.143vw, 2.5rem); /* 16 → 40 */
+  --section-y-sm: clamp(3rem, 2.429rem + 2.857vw, 5rem); /* 48 → 80 */
+  --section-y: clamp(4rem, 2.857rem + 5.714vw, 8rem); /* 64 → 128 */
+  --section-y-lg: clamp(5rem, 3.571rem + 7.143vw, 10rem); /* 80 → 160 */
+  --header-height: 4.5rem;
+  --sidebar-width: 16rem;
+  --sidebar-width-collapsed: 4.5rem;
+  --touch-target: 2.75rem; /* 44px minimum */
+  --measure-narrow: 42ch;
+  --measure: 62ch;
+  --measure-wide: 76ch;
+
+  /* ---------- Motion (mirrored in src/design-system/animations/tokens.ts; a test keeps them equal) ---------- */
+  --duration-instant: 120ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-slower: 900ms;
+
+  /* ---------- Z-index ---------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-dropdown: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* ---------- Focus ---------- */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* Layer 2, dark (default: site, HQ, workspace, portal) */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--ay-midnight);
+  --bg-secondary: var(--ay-deep);
+  --surface: var(--ay-surface);
+  --surface-elevated: var(--ay-elevated);
+  --surface-inverse: var(--ay-paper);
+  --overlay: rgb(3 10 16 / 0.72);
+
+  --fg: var(--ay-white);
+  --fg-secondary: var(--ay-mist);
+  --fg-muted: var(--ay-muted);
+  --fg-inverse: var(--ay-ink);
+  --fg-on-brand: var(--ay-midnight);
+  --fg-on-gradient: var(--ay-midnight);
+
+  --brand: var(--ay-cyan);
+  --brand-hover: var(--ay-turquoise);
+  --brand-secondary: var(--ay-emerald);
+  --brand-tertiary: var(--ay-blue);
+  --accent-text: var(--ay-turquoise);
+
+  --border: var(--ay-line);
+  --border-strong: var(--ay-line-strong);
+  --border-brand: color-mix(in oklab, var(--ay-cyan) 42%, transparent);
+  --divider: color-mix(in oklab, var(--ay-mist) 14%, transparent);
+
+  --hover: color-mix(in oklab, var(--ay-white) 6%, transparent);
+  --pressed: color-mix(in oklab, var(--ay-white) 10%, transparent);
+  --selected: color-mix(in oklab, var(--ay-cyan) 16%, transparent);
+  --focus-ring: var(--ay-cyan);
+
+  --success: var(--ay-success);
+  --warning: var(--ay-warning);
+  --error: var(--ay-error);
+  --info: var(--ay-info);
+  --success-subtle: color-mix(in oklab, var(--ay-success) 14%, transparent);
+  --warning-subtle: color-mix(in oklab, var(--ay-warning) 14%, transparent);
+  --error-subtle: color-mix(in oklab, var(--ay-error) 14%, transparent);
+  --info-subtle: color-mix(in oklab, var(--ay-info) 14%, transparent);
+
+  --skeleton: color-mix(in oklab, var(--ay-mist) 10%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--ay-mist) 18%, transparent);
+}
+
+/* Layer 2, light (bright editorial sections; optional HQ light mode later) */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--ay-paper);
+  --bg-secondary: var(--ay-paper-2);
+  --surface: var(--ay-paper-raised);
+  --surface-elevated: var(--ay-paper-raised);
+  --surface-inverse: var(--ay-midnight);
+  --overlay: rgb(6 19 29 / 0.5);
+
+  --fg: var(--ay-ink);
+  --fg-secondary: var(--ay-ink-2);
+  --fg-muted: var(--ay-ink-3);
+  --fg-inverse: var(--ay-white);
+  --fg-on-brand: var(--ay-white); /* white on teal-ink 5.7:1 */
+  /* gradients stay luminous in both themes, so their text stays midnight */
+  --fg-on-gradient: var(--ay-midnight);
+  --gradient-text: linear-gradient(
+    90deg,
+    var(--ay-emerald-ink) 0%,
+    var(--ay-teal-ink) 50%,
+    var(--ay-blue-ink) 100%
+  );
+  --gradient-panel: linear-gradient(180deg, var(--ay-paper-raised) 0%, var(--ay-paper-2) 100%);
+
+  --brand: var(--ay-teal-ink);
+  --brand-hover: var(--ay-blue-ink);
+  --brand-secondary: var(--ay-emerald-ink);
+  --brand-tertiary: var(--ay-blue-ink);
+  --accent-text: var(--ay-teal-ink);
+
+  --border: var(--ay-paper-line);
+  --border-strong: var(--ay-paper-line-strong);
+  --border-brand: color-mix(in oklab, var(--ay-teal-ink) 45%, transparent);
+  --divider: var(--ay-paper-line);
+
+  --hover: color-mix(in oklab, var(--ay-ink) 5%, transparent);
+  --pressed: color-mix(in oklab, var(--ay-ink) 9%, transparent);
+  --selected: color-mix(in oklab, var(--ay-teal-ink) 12%, transparent);
+  --focus-ring: var(--ay-blue-ink);
+
+  --success: var(--ay-success-ink);
+  --warning: var(--ay-warning-ink);
+  --error: var(--ay-error-ink);
+  --info: var(--ay-info-ink);
+  --success-subtle: color-mix(in oklab, var(--ay-success-ink) 10%, transparent);
+  --warning-subtle: color-mix(in oklab, var(--ay-warning-ink) 10%, transparent);
+  --error-subtle: color-mix(in oklab, var(--ay-error-ink) 10%, transparent);
+  --info-subtle: color-mix(in oklab, var(--ay-info-ink) 10%, transparent);
+
+  --skeleton: color-mix(in oklab, var(--ay-ink) 7%, transparent);
+  --skeleton-shine: color-mix(in oklab, var(--ay-ink) 12%, transparent);
+}

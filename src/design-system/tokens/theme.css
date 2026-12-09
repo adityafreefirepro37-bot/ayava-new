@@ -1,0 +1,247 @@
+/*
+ * Tailwind v4 theme: maps tokens.css onto utilities and defines the scales that
+ * live in Tailwind namespaces (type, leading, tracking, radius, shadow,
+ * breakpoints, containers, easing). Tailwind's default palette and scales are
+ * reset, so ONLY Ayava tokens exist as utilities (no `bg-blue-500`, no `text-5xl`).
+ */
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --container-*: initial;
+  --ease-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --animate-*: initial;
+  /* font families are overridden below (not reset, so --font-weight-* stays intact) */
+
+  /* Breakpoints: 320 is the base (no prefix) */
+  --breakpoint-xs: 23.4375rem; /* 375 */
+  --breakpoint-sm: 26.875rem; /* 430 */
+  --breakpoint-md: 48rem; /* 768 */
+  --breakpoint-lg: 64rem; /* 1024 */
+  --breakpoint-xl: 80rem; /* 1280 */
+  --breakpoint-2xl: 90rem; /* 1440 */
+  --breakpoint-3xl: 120rem; /* 1920 */
+
+  /* Containers (max widths) */
+  --container-prose: 42rem;
+  --container-sm: 40rem;
+  --container-md: 48rem;
+  --container-lg: 64rem;
+  --container-xl: 80rem;
+  --container-2xl: 90rem;
+
+  /* Fluid type scale (min at 320px, max at 1440px) */
+  --text-display-2xl: clamp(2.5rem, 1.643rem + 4.286vw, 5.5rem);
+  --text-display-2xl--line-height: 1.04;
+  --text-display-2xl--letter-spacing: -0.03em;
+  --text-display-xl: clamp(2.25rem, 1.607rem + 3.214vw, 4.5rem);
+  --text-display-xl--line-height: 1.06;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2rem, 1.571rem + 2.143vw, 3.5rem);
+  --text-display-lg--line-height: 1.08;
+  --text-display-lg--letter-spacing: -0.022em;
+  --text-heading-xl: clamp(1.75rem, 1.464rem + 1.429vw, 2.75rem);
+  --text-heading-xl--line-height: 1.14;
+  --text-heading-xl--letter-spacing: -0.018em;
+  --text-heading-lg: clamp(1.5rem, 1.321rem + 0.893vw, 2.125rem);
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--letter-spacing: -0.014em;
+  --text-heading-md: clamp(1.25rem, 1.143rem + 0.536vw, 1.625rem);
+  --text-heading-md--line-height: 1.25;
+  --text-heading-md--letter-spacing: -0.01em;
+  --text-heading-sm: clamp(1.125rem, 1.071rem + 0.268vw, 1.3125rem);
+  --text-heading-sm--line-height: 1.3;
+  --text-body-lg: clamp(1.0625rem, 1.018rem + 0.223vw, 1.25rem);
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.35;
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-eyebrow: 0.18em;
+
+  /* Radius */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-panel: 1.5rem;
+  --radius-pill: 9999px;
+
+  /* Elevation shadows (glow levels live in tokens.css) */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 8px 24px -8px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.65);
+
+  /* Easing (durations live in tokens.css) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --animate-shimmer: ay-shimmer 1.6s linear infinite;
+  --animate-gradient-shift: ay-gradient-shift 12s ease-in-out infinite alternate;
+  --animate-spin: ay-spin 0.9s linear infinite;
+  --animate-wave-drift: ay-wave-drift 18s ease-in-out infinite alternate;
+  --animate-ping: ay-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Colour and font utilities resolve at use time, so [data-theme] scopes work */
+@theme inline {
+  --font-display: var(--font-sora), "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-overlay: var(--overlay);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-inverse: var(--fg-inverse);
+  --color-fg-on-brand: var(--fg-on-brand);
+  --color-fg-on-gradient: var(--fg-on-gradient);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-tertiary: var(--brand-tertiary);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-brand: var(--border-brand);
+  --color-divider: var(--divider);
+  --color-hover: var(--hover);
+  --color-pressed: var(--pressed);
+  --color-selected: var(--selected);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-info: var(--info);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-error-subtle: var(--error-subtle);
+  --color-info-subtle: var(--info-subtle);
+  --color-skeleton: var(--skeleton);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}
+
+@keyframes ay-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ay-gradient-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ay-ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Enter/exit keyframes for overlays (Radix data-state). Transform + opacity only. */
+@keyframes ay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ay-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ay-scale-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+}
+@keyframes ay-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes ay-slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes ay-slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes ay-slide-in-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes ay-expand {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes ay-collapse {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ay-wave-drift {
+  from {
+    transform: translate3d(-3%, 0, 0);
+  }
+  to {
+    transform: translate3d(3%, 0, 0);
+  }
+}

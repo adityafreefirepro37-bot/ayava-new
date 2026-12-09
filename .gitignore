@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment and secrets: never commit values
+.env
+.env.*
+!.env.example
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Tooling caches
+.turbo/
+.eslintcache
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Local-only material, not part of the V2 application
+_archive/
+.local/
